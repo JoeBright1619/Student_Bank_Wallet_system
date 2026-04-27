@@ -6,6 +6,8 @@ using backend.Data;
 using backend.Helpers;
 using backend.Repositories;
 using backend.Repositories.Interfaces;
+using backend.Services;
+using backend.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -61,11 +63,11 @@ builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 builder.Services.AddScoped<IWalletRepository, WalletRepository>();
 builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 
-// TODO(task-5): Uncomment when services are implemented
-// builder.Services.AddScoped<IAuthService, AuthService>();
-// builder.Services.AddScoped<IWalletService, WalletService>();
-// builder.Services.AddScoped<ITransactionService, TransactionService>();
-// builder.Services.AddScoped<IReportService, ReportService>();
+// ── Services ──────────────────────────────────────────────────────────────────
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IWalletService, WalletService>();
+builder.Services.AddScoped<ITransactionService, TransactionService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 var app = builder.Build();
 
