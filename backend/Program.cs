@@ -4,6 +4,8 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using backend.Data;
 using backend.Helpers;
+using backend.Repositories;
+using backend.Repositories.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -54,10 +56,10 @@ builder.Services.AddScoped<JwtHelper>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// TODO(task-4): Uncomment when repositories are implemented
-// builder.Services.AddScoped<IStudentRepository, StudentRepository>();
-// builder.Services.AddScoped<IWalletRepository, WalletRepository>();
-// builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
+// ── Repositories ─────────────────────────────────────────────────────────────
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+builder.Services.AddScoped<IWalletRepository, WalletRepository>();
+builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 
 // TODO(task-5): Uncomment when services are implemented
 // builder.Services.AddScoped<IAuthService, AuthService>();
