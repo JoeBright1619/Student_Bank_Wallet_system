@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using backend.Data;
+using backend.Helpers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,6 +46,9 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+builder.Services.AddScoped<JwtHelper>();
 
 // ── OpenAPI / Swagger ─────────────────────────────────────────────────────────
 builder.Services.AddControllers();
